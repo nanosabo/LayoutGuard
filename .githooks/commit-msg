@@ -1,0 +1,19 @@
+#!/bin/sh
+# Reject a commit unless its subject is a Conventional Commit.
+message_file=$1
+subject=$(sed -n '/^[^#]/p' "$message_file" | head -n 1 | tr -d '\r')
+pattern='^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([A-Za-z0-9._-]+\))?(!)?: [^[:space:]].+'
+
+printf '%s\n' "$subject" | grep -Eq "$pattern" && exit 0
+
+cat <<'EOF' >&2
+Commit subject must be a Conventional Commit:
+
+  feat: open the window when the program starts
+  fix(tray): open settings on the first click
+  docs: show the games window in the readme
+
+Types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert
+A scope in parentheses and a breaking-change ! are optional.
+EOF
+exit 1
