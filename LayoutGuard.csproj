@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>LayoutGuard</AssemblyName>
+    <RootNamespace>LayoutGuard</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>Layout Guard</Product>
+    <AssemblyTitle>Layout Guard</AssemblyTitle>
+    <Description>Keeps the English keyboard layout inside games.</Description>
+    <RepositoryUrl>https://github.com/nanosabo/LayoutGuard</RepositoryUrl>
+    <ApplicationIcon>Assets\LayoutGuard.ico</ApplicationIcon>
+  </PropertyGroup>
+
+</Project>
