@@ -33,6 +33,7 @@ internal sealed class SettingsForm : Form
     private readonly ToggleSwitch _swFallback;
     private readonly ToggleSwitch _swDefaultEnglish;
     private readonly ToggleSwitch _swStartup;
+    private readonly ToggleSwitch _swOpenWindow;
     private readonly NumberRow _numPoll;
 
     private NavButton _navGames = null!;
@@ -54,6 +55,7 @@ internal sealed class SettingsForm : Form
     private OptionRow _rowFallback = null!;
     private OptionRow _rowDefault = null!;
     private OptionRow _rowStartup = null!;
+    private OptionRow _rowOpenWindow = null!;
     private LanguageRow _languageRow = null!;
     private LanguageRow _languageCompact = null!;
     private bool _searchFocused;
@@ -87,6 +89,7 @@ internal sealed class SettingsForm : Form
         _swFallback = new ToggleSwitch { Checked = settings.UseAltShiftFallback };
         _swDefaultEnglish = new ToggleSwitch { Checked = settings.SetEnglishAsDefaultOnStart };
         _swStartup = new ToggleSwitch { Checked = settings.StartWithWindows };
+        _swOpenWindow = new ToggleSwitch { Checked = settings.OpenWindowOnStart };
 
         _numPoll = new NumberRow(
             Locale.T("opt.poll"),
@@ -128,6 +131,7 @@ internal sealed class SettingsForm : Form
         _swFallback.CheckedChanged += (_, _) => Push();
         _swDefaultEnglish.CheckedChanged += (_, _) => Push();
         _swStartup.CheckedChanged += (_, _) => Push();
+        _swOpenWindow.CheckedChanged += (_, _) => Push();
         _numPoll.ValueChanged += (_, _) => Push();
 
         _search.TextChanged += (_, _) =>
@@ -187,6 +191,7 @@ internal sealed class SettingsForm : Form
         _rowFallback.SetText(Locale.T("opt.fallback"), Locale.T("opt.fallback.desc"));
         _rowDefault.SetText(Locale.T("opt.defaultEn"), Locale.T("opt.defaultEn.desc"));
         _rowStartup.SetText(Locale.T("opt.startup"), Locale.T("opt.startup.desc"));
+        _rowOpenWindow.SetText(Locale.T("opt.open"), Locale.T("opt.open.desc"));
         _numPoll.SetText(Locale.T("opt.poll"), Locale.T("opt.poll.desc"));
         _languageRow.Sync();
         _languageCompact.Sync();
@@ -444,6 +449,7 @@ internal sealed class SettingsForm : Form
 
         _sectionStart = SectionLabel("section.start");
         _rowDefault = new OptionRow(Locale.T("opt.defaultEn"), Locale.T("opt.defaultEn.desc"), _swDefaultEnglish);
+        _rowOpenWindow = new OptionRow(Locale.T("opt.open"), Locale.T("opt.open.desc"), _swOpenWindow);
         _rowStartup = new OptionRow(Locale.T("opt.startup"), Locale.T("opt.startup.desc"), _swStartup);
 
         _sectionLook = SectionLabel("section.look", first: true);
@@ -458,6 +464,7 @@ internal sealed class SettingsForm : Form
         _optionsList.Controls.Add(_rowDetect);
         _optionsList.Controls.Add(_rowFallback);
         _optionsList.Controls.Add(_sectionStart);
+        _optionsList.Controls.Add(_rowOpenWindow);
         _optionsList.Controls.Add(_rowDefault);
         _optionsList.Controls.Add(_rowStartup);
         _optionsList.Controls.Add(_sectionCheck);
@@ -937,6 +944,7 @@ internal sealed class SettingsForm : Form
         _settings.UseAltShiftFallback = _swFallback.Checked;
         _settings.SetEnglishAsDefaultOnStart = _swDefaultEnglish.Checked;
         _settings.StartWithWindows = _swStartup.Checked;
+        _settings.OpenWindowOnStart = _swOpenWindow.Checked;
         _settings.Language = Locale.Language;
         _settings.PollIntervalMs = (int)_numPoll.Value;
     }

@@ -7,6 +7,7 @@ internal sealed class AppSettings
     public bool UseAltShiftFallback { get; set; } = true;
     public bool SetEnglishAsDefaultOnStart { get; set; } = false;
     public bool StartWithWindows { get; set; } = false;
+    public bool OpenWindowOnStart { get; set; } = true;
 
     public bool ShowOnAllMonitors { get; set; } = true;
 

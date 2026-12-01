@@ -45,17 +45,16 @@ internal static class Program
 
         var app = new TrayApp();
 
-        if (Environment.GetCommandLineArgs()
-            .Any(arg => arg.Equals("--settings", StringComparison.OrdinalIgnoreCase)))
-        {
-            app.OpenSettingsOnStartup();
-        }
+        bool settingsFlag = Environment.GetCommandLineArgs()
+            .Any(arg => arg.Equals("--settings", StringComparison.OrdinalIgnoreCase));
+        bool updatesFlag = Environment.GetCommandLineArgs()
+            .Any(arg => arg.Equals("--updates", StringComparison.OrdinalIgnoreCase));
 
-        if (Environment.GetCommandLineArgs()
-            .Any(arg => arg.Equals("--updates", StringComparison.OrdinalIgnoreCase)))
-        {
+        if (settingsFlag || app.OpenWindowOnStart)
+            app.OpenSettingsOnStartup();
+
+        if (updatesFlag)
             app.OpenUpdatesOnStartup();
-        }
 
         Application.Run(app);
     }

@@ -104,9 +104,9 @@ Turn on **Start with Windows** in Settings if you want it after you sign in.
 
 ## Using Layout Guard
 
-1. Start Layout Guard. The tray icon shows the current layout.
+1. Start Layout Guard. The window opens, and the tray icon shows the current layout.
 2. Installed games show up on their own, with a name and a poster. Add anything the scan missed.
-3. Open the window with a double-click on the tray icon, or from **Settings…** in the menu.
+3. **Open the window on start** is in Settings, under Startup. Turn it off to leave the program in the tray. A click on the tray icon still opens the window.
 
 The window has two pages: **Games** and **Settings**. Changes are written immediately.
 

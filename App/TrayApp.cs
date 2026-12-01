@@ -52,6 +52,8 @@ internal sealed class TrayApp : ApplicationContext
         UpdateCenter.Start();
     }
 
+    public bool OpenWindowOnStart => _settings.OpenWindowOnStart;
+
     public void OpenUpdatesOnStartup()
     {
         var timer = new System.Windows.Forms.Timer { Interval = 400 };

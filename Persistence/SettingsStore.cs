@@ -80,6 +80,7 @@ internal static class SettingsStore
         target.UseAltShiftFallback = source.UseAltShiftFallback;
         target.SetEnglishAsDefaultOnStart = source.SetEnglishAsDefaultOnStart;
         target.StartWithWindows = source.StartWithWindows;
+        target.OpenWindowOnStart = source.OpenWindowOnStart;
         target.ShowOnAllMonitors = source.ShowOnAllMonitors;
         target.Language = source.Language;
         target.PollIntervalMs = source.PollIntervalMs;
