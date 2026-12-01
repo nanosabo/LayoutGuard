@@ -232,7 +232,7 @@ internal static class Locale
         ["update.none.lead"] = "Когда на GitHub появится версия новее, чем {0}, она покажется здесь.",
         ["update.failedTitle"] = "GitHub сейчас недоступен",
         ["update.failed"] = "Проверьте сеть и попробуйте ещё раз.",
-        ["update.noAsset"] = "В последнем релизе нет файла LayoutGuard.exe.",
+        ["update.noAsset"] = "В последнем релизе нет установщика и портативной сборки.",
         ["update.badfile"] = "Файл обновления не прошёл проверку и был отклонён.",
         ["update.replaceFailed"] = "Не удалось заменить запущенный файл. Держите программу в папке, куда можно записывать.",
         ["update.retry"] = "Попробовать снова"
@@ -375,7 +375,7 @@ internal static class Locale
         ["update.none.lead"] = "When GitHub has a version newer than {0}, it will show up here.",
         ["update.failedTitle"] = "GitHub could not be reached",
         ["update.failed"] = "Check the connection and try again.",
-        ["update.noAsset"] = "The latest release has no LayoutGuard.exe file.",
+        ["update.noAsset"] = "The latest release has neither an installer nor a portable build.",
         ["update.badfile"] = "The downloaded file did not match the release and was discarded.",
         ["update.replaceFailed"] = "The running program could not be replaced. Keep LayoutGuard in a folder you can write to.",
         ["update.retry"] = "Try again"
@@ -518,7 +518,7 @@ internal static class Locale
         ["update.none.lead"] = "Коли на GitHub з’явиться версія новіша за {0}, вона покажеться тут.",
         ["update.failedTitle"] = "GitHub зараз недоступний",
         ["update.failed"] = "Перевірте мережу і спробуйте ще раз.",
-        ["update.noAsset"] = "В останньому релізі немає файла LayoutGuard.exe.",
+        ["update.noAsset"] = "В останньому релізі немає ні інсталятора, ні портативної збірки.",
         ["update.badfile"] = "Файл оновлення не пройшов перевірку і був відхилений.",
         ["update.replaceFailed"] = "Не вдалося замінити запущений файл. Тримайте програму в папці, куди можна записувати.",
         ["update.retry"] = "Спробувати знову"

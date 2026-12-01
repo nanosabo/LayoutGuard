@@ -30,6 +30,7 @@ internal static class ReleaseFeed
     public const string Owner = "nanosabo";
     public const string Repository = "LayoutGuard";
     public const string AssetName = "LayoutGuard.exe";
+    public const string PortableName = "LayoutGuard-Portable.exe";
     public const string SetupName = "LayoutGuard-Setup.exe";
     public const string ChecksumName = "SHA256SUMS";
 
@@ -111,6 +112,7 @@ internal static class ReleaseFeed
 
         string? setup = null;
         string? portable = null;
+        string portableFile = PortableName;
         string? checksum = null;
         if (root.TryGetProperty("assets", out JsonElement assets))
         {
@@ -123,8 +125,16 @@ internal static class ReleaseFeed
 
                 if (assetName.Equals(SetupName, StringComparison.OrdinalIgnoreCase))
                     setup = url;
-                else if (assetName.Equals(AssetName, StringComparison.OrdinalIgnoreCase))
+                else if (assetName.Equals(PortableName, StringComparison.OrdinalIgnoreCase))
+                {
                     portable = url;
+                    portableFile = PortableName;
+                }
+                else if (portable is null && assetName.Equals(AssetName, StringComparison.OrdinalIgnoreCase))
+                {
+                    portable = url;
+                    portableFile = AssetName;
+                }
                 else if (assetName.Equals(ChecksumName, StringComparison.OrdinalIgnoreCase))
                     checksum = url;
             }
@@ -132,7 +142,7 @@ internal static class ReleaseFeed
 
         string? download = setup ?? portable;
         bool installer = setup is not null;
-        string assetFile = installer ? SetupName : AssetName;
+        string assetFile = installer ? SetupName : portableFile;
 
         if (download is null)
         {

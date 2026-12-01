@@ -109,7 +109,7 @@ internal static class UpdateCenter
         try
         {
             await ReleaseFeed.DownloadAsync(offer, progress, token);
-            UpdateStore.Remember(offer.Version, UpdateStore.IsScheduled(offer.Version), offer.Installer);
+            UpdateStore.Remember(offer.Version, UpdateStore.IsScheduled(offer.Version), offer.Installer, offer.AssetFileName);
             Problem = UpdateProblem.None;
             return true;
         }
@@ -141,7 +141,7 @@ internal static class UpdateCenter
         if (Offer is not { } offer || !UpdateStore.IsReady(offer.Version))
             return;
 
-        UpdateStore.Remember(offer.Version, applyOnNextLaunch: true, offer.Installer);
+        UpdateStore.Remember(offer.Version, applyOnNextLaunch: true, offer.Installer, offer.AssetFileName);
         Changed?.Invoke();
     }
 
@@ -156,7 +156,7 @@ internal static class UpdateCenter
 
         try
         {
-            UpdateStore.Remember(offer.Version, applyOnNextLaunch: true, offer.Installer);
+            UpdateStore.Remember(offer.Version, applyOnNextLaunch: true, offer.Installer, offer.AssetFileName);
             UpdateApply.Launch(target, Path.GetFullPath(UpdateStore.PackagePath), Environment.ProcessId, offer.Installer);
             RestartRequested?.Invoke();
             return true;

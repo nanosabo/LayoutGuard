@@ -85,23 +85,31 @@ internal static class UpdateStore
         return state.ApplyOnNextLaunch && state.Version == AppVersion.Text(version);
     }
 
-    public static void Remember(Version version, bool applyOnNextLaunch, bool installer)
+    public static void Remember(Version version, bool applyOnNextLaunch, bool installer, string fileName)
     {
         UpdateState state = Load();
         state.Version = AppVersion.Text(version);
         state.ApplyOnNextLaunch = applyOnNextLaunch;
         state.Installer = installer;
-        state.FileName = installer ? "LayoutGuard-Setup.exe" : "LayoutGuard.exe";
+        state.FileName = string.IsNullOrWhiteSpace(fileName)
+            ? installer ? ReleaseFeed.SetupName : ReleaseFeed.PortableName
+            : Path.GetFileName(fileName);
         Save(state);
 
-        string other = FilePath(installer ? "LayoutGuard.exe" : "LayoutGuard-Setup.exe");
-        try
+        foreach (string name in new[] { ReleaseFeed.AssetName, ReleaseFeed.PortableName, ReleaseFeed.SetupName })
         {
-            if (File.Exists(other))
-                File.Delete(other);
-        }
-        catch
-        {
+            if (name.Equals(state.FileName, StringComparison.OrdinalIgnoreCase))
+                continue;
+
+            try
+            {
+                string other = FilePath(name);
+                if (File.Exists(other))
+                    File.Delete(other);
+            }
+            catch
+            {
+            }
         }
     }
 

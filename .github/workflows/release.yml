@@ -82,12 +82,17 @@ jobs:
           & $env:ISCC "/DMyAppVersion=$env:VERSION" installer\LayoutGuard.iss
           if ($LASTEXITCODE -ne 0) { throw "Installer build failed." }
           Copy-Item dist\LayoutGuard-Setup.exe publish\LayoutGuard-Setup.exe -Force
+          Copy-Item publish\LayoutGuard.exe publish\LayoutGuard-Portable.exe -Force
 
       - name: Checksum
         shell: pwsh
         run: |
-          $hash = (Get-FileHash publish\LayoutGuard-Setup.exe -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$hash  LayoutGuard-Setup.exe" | Set-Content -Encoding ascii publish\SHA256SUMS
+          $setup = (Get-FileHash publish\LayoutGuard-Setup.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $portable = (Get-FileHash publish\LayoutGuard-Portable.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          @(
+            "$setup  LayoutGuard-Setup.exe"
+            "$portable  LayoutGuard-Portable.exe"
+          ) | Set-Content -Encoding ascii publish\SHA256SUMS
 
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
@@ -97,5 +102,6 @@ jobs:
           generate_release_notes: true
           files: |
             publish/LayoutGuard-Setup.exe
+            publish/LayoutGuard-Portable.exe
             publish/SHA256SUMS
           fail_on_unmatched_files: true

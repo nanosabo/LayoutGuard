@@ -85,6 +85,8 @@ The language follows Windows the first time you start, and you can change it in 
 
 Download `LayoutGuard-Setup.exe` from the [latest release](https://github.com/nanosabo/LayoutGuard/releases/latest) and run it. The installer puts Layout Guard in the Start menu and in `%LOCALAPPDATA%\Programs\Layout Guard`. No administrator rights and no separate .NET install are required: the program carries its own runtime.
 
+`LayoutGuard-Portable.exe` on the same release is the portable build. It runs from any folder and does not install itself.
+
 Removing it is the usual Windows uninstall. Settings and covers in `%APPDATA%\LayoutGuard` stay where they are.
 
 You can also build that same file yourself:
@@ -258,6 +260,6 @@ Pass `--settings` to open the window on startup:
 .\dist\LayoutGuard.exe --settings
 ```
 
-Pushing a tag `v1.2.3` runs the release workflow. It publishes `LayoutGuard-Setup.exe` and `SHA256SUMS`. An installed copy notices the new version on its next start and runs that installer. The same workflow can be started by hand with a tag of that shape.
+Pushing a tag `v1.2.3` runs the release workflow. It publishes `LayoutGuard-Setup.exe`, `LayoutGuard-Portable.exe`, and `SHA256SUMS`. An installed copy notices the new version on its next start and runs the installer. The same workflow can be started by hand with a tag of that shape.
 
 [![Back to top](https://img.shields.io/badge/Back%20to%20top-%20?style=flat&color=grey&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjRweCIgZmlsbD0iI0ZGRkZGRiI+PHBhdGggZD0iTTAgMGgyNHYyNEgwVjB6IiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTQgMTJsMS40MSAxLjQxTDExIDcuODNWMjBoMlY3LjgzbDUuNTggNS41OUwyMCAxMmwtOC04LTggOHoiLz48L3N2Zz4=)](#layout-guard)
