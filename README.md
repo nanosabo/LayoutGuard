@@ -13,6 +13,8 @@ Source and releases: [github.com/nanosabo/LayoutGuard](https://github.com/nanosa
 
 It forces English whenever a game is in front, from any other layout. When you leave the game, it puts back the layout that window had before.
 
+![Layout Guard games](docs/screenshot.png)
+
 Layout Guard is built with:
 
 [![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white&labelColor=gray)](https://learn.microsoft.com/dotnet/csharp/)
