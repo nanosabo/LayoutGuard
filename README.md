@@ -258,6 +258,6 @@ Pass `--settings` to open the window on startup:
 .\dist\LayoutGuard.exe --settings
 ```
 
-Pushing a tag `v1.2.3` runs the release workflow. It publishes `LayoutGuard-Setup.exe`, a portable `LayoutGuard.exe`, and `SHA256SUMS`. An installed copy notices the new version on its next start and runs that installer. The same workflow can be started by hand with a tag of that shape.
+Pushing a tag `v1.2.3` runs the release workflow. It publishes `LayoutGuard-Setup.exe` and `SHA256SUMS`. An installed copy notices the new version on its next start and runs that installer. The same workflow can be started by hand with a tag of that shape.
 
 [![Back to top](https://img.shields.io/badge/Back%20to%20top-%20?style=flat&color=grey&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjRweCIgZmlsbD0iI0ZGRkZGRiI+PHBhdGggZD0iTTAgMGgyNHYyNEgwVjB6IiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTQgMTJsMS40MSAxLjQxTDExIDcuODNWMjBoMlY3LjgzbDUuNTggNS41OUwyMCAxMmwtOC04LTggOHoiLz48L3N2Zz4=)](#layout-guard)
