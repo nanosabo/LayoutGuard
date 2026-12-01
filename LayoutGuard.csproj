@@ -8,7 +8,7 @@
     <Nullable>enable</Nullable>
     <AssemblyName>LayoutGuard</AssemblyName>
     <RootNamespace>LayoutGuard</RootNamespace>
-    <Version>1.0.3</Version>
+    <Version>1.0.4</Version>
     <Product>Layout Guard</Product>
     <AssemblyTitle>Layout Guard</AssemblyTitle>
     <Description>Keeps the English keyboard layout inside games.</Description>
