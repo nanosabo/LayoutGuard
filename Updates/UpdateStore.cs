@@ -6,6 +6,8 @@ internal sealed class UpdateState
 {
     public string Version { get; set; } = "";
     public bool ApplyOnNextLaunch { get; set; }
+    public bool Installer { get; set; }
+    public string FileName { get; set; } = "";
 }
 
 internal static class UpdateStore
@@ -18,7 +20,19 @@ internal static class UpdateStore
             "LayoutGuard",
             "updates");
 
-    public static string PackagePath => Path.Combine(Folder, "LayoutGuard.exe");
+    public static string PackagePath => FilePath(CurrentFileName);
+
+    public static string FilePath(string fileName)
+        => Path.Combine(Folder, string.IsNullOrWhiteSpace(fileName) ? "LayoutGuard.exe" : fileName);
+
+    public static string CurrentFileName
+    {
+        get
+        {
+            string name = Load().FileName;
+            return string.IsNullOrWhiteSpace(name) ? "LayoutGuard.exe" : name;
+        }
+    }
     public static string StatePath => Path.Combine(Folder, "state.json");
     public static string ResultPath => Path.Combine(Folder, "apply.result");
     public static string ScriptPath => Path.Combine(Folder, "apply.ps1");
@@ -59,9 +73,10 @@ internal static class UpdateStore
     public static bool IsReady(Version version)
     {
         UpdateState state = Load();
+        string path = FilePath(state.FileName);
         return state.Version == AppVersion.Text(version) &&
-               File.Exists(PackagePath) &&
-               LooksLikePackage(PackagePath);
+               File.Exists(path) &&
+               LooksLikePackage(path);
     }
 
     public static bool IsScheduled(Version version)
@@ -70,12 +85,37 @@ internal static class UpdateStore
         return state.ApplyOnNextLaunch && state.Version == AppVersion.Text(version);
     }
 
-    public static void Remember(Version version, bool applyOnNextLaunch)
+    public static void Remember(Version version, bool applyOnNextLaunch, bool installer)
     {
         UpdateState state = Load();
         state.Version = AppVersion.Text(version);
         state.ApplyOnNextLaunch = applyOnNextLaunch;
+        state.Installer = installer;
+        state.FileName = installer ? "LayoutGuard-Setup.exe" : "LayoutGuard.exe";
         Save(state);
+
+        string other = FilePath(installer ? "LayoutGuard.exe" : "LayoutGuard-Setup.exe");
+        try
+        {
+            if (File.Exists(other))
+                File.Delete(other);
+        }
+        catch
+        {
+        }
+    }
+
+    public static string? InstalledDirectory()
+    {
+        string? path = Environment.ProcessPath;
+        if (string.IsNullOrWhiteSpace(path))
+            return null;
+
+        string? directory = Path.GetDirectoryName(path);
+        if (string.IsNullOrWhiteSpace(directory))
+            return null;
+
+        return File.Exists(Path.Combine(directory, "unins000.exe")) ? directory : null;
     }
 
     public static bool LooksLikePackage(string path)

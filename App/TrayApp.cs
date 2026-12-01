@@ -39,7 +39,11 @@ internal sealed class TrayApp : ApplicationContext
         };
 
         _tray.ContextMenuStrip.Opening += (_, _) => RebuildMenu();
-        _tray.DoubleClick += (_, _) => OpenSettings();
+        _tray.MouseUp += (_, e) =>
+        {
+            if (e.Button == MouseButtons.Left)
+                OpenSettings();
+        };
 
         RebuildMenu();
         StartLibraryScan();
@@ -246,28 +250,46 @@ internal sealed class TrayApp : ApplicationContext
         ShowInfo(string.Format(Locale.T("tray.added"), rule.DisplayName(maxLength: 45)));
     }
 
+    private int _openingSettings;
+
     private void OpenSettings(bool settingsPage = false)
     {
-        AppSettings draft = SettingsStore.Clone(_settings);
+        if (Interlocked.Exchange(ref _openingSettings, 1) == 1)
+            return;
 
-        using var form = new SettingsForm(draft, settingsPage);
-        _openSettings = form;
-        form.Committed += (_, _) =>
-        {
-            SettingsStore.Apply(_settings, draft);
-            SettingsStore.Save(_settings);
-            Startup.Apply(_settings.StartWithWindows);
-            _manager.ApplySettings();
-            UpdateIcon();
-            RebuildMenu();
-        };
+        SettingsForm? opened = null;
         try
         {
+            if (_openSettings is { IsDisposed: false } open)
+            {
+                open.Activate();
+                return;
+            }
+
+            AppSettings draft = SettingsStore.Clone(_settings);
+            using var form = new SettingsForm(draft, settingsPage);
+            opened = form;
+            _openSettings = form;
+            form.Committed += (_, _) =>
+            {
+                SettingsStore.Apply(_settings, draft);
+                SettingsStore.Save(_settings);
+                Startup.Apply(_settings.StartWithWindows);
+                _manager.ApplySettings();
+                UpdateIcon();
+                RebuildMenu();
+            };
             form.ShowDialog();
+        }
+        catch (Exception ex)
+        {
+            Log.Crash(ex, "settings window failed");
         }
         finally
         {
-            _openSettings = null;
+            if (opened is not null)
+                _openSettings = null;
+            Interlocked.Exchange(ref _openingSettings, 0);
         }
     }
 

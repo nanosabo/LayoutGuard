@@ -17,20 +17,21 @@ internal sealed class UpdateRow : Control
 
     public UpdateRow()
     {
-        Height = 86;
-        Margin = new Padding(0, 0, 0, 8);
         SetStyle(
             ControlStyles.AllPaintingInWmPaint |
             ControlStyles.UserPaint |
             ControlStyles.OptimizedDoubleBuffer |
+            ControlStyles.SupportsTransparentBackColor |
             ControlStyles.ResizeRedraw,
             true);
         BackColor = Color.Transparent;
         Cursor = Cursors.Hand;
+        Margin = new Padding(0, 0, 0, 8);
 
         _button = new RoundButton { Accent = true, Text = Locale.T("update.check") };
         _button.Click += (_, _) => Open();
         Controls.Add(_button);
+        Height = 86;
 
         _motion = Motion.Every(Tick);
         UpdateCenter.Changed += OnUpdate;
@@ -41,6 +42,9 @@ internal sealed class UpdateRow : Control
     protected override void OnResize(EventArgs e)
     {
         base.OnResize(e);
+        if (_button is null)
+            return;
+
         _button.SetBounds(Width - 18 - 136, (Height - 36) / 2, 136, 36);
         Invalidate();
     }

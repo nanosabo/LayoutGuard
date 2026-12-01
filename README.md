@@ -83,7 +83,9 @@ The language follows Windows the first time you start, and you can change it in 
 
 ### Windows
 
-Download `LayoutGuard.exe` from the [latest release](https://github.com/nanosabo/LayoutGuard/releases/latest) and run it. Nothing else has to be installed: the file carries its own .NET runtime.
+Download `LayoutGuard-Setup.exe` from the [latest release](https://github.com/nanosabo/LayoutGuard/releases/latest) and run it. The installer puts Layout Guard in the Start menu and in `%LOCALAPPDATA%\Programs\Layout Guard`. No administrator rights and no separate .NET install are required: the program carries its own runtime.
+
+Removing it is the usual Windows uninstall. Settings and covers in `%APPDATA%\LayoutGuard` stay where they are.
 
 You can also build that same file yourself:
 
@@ -137,9 +139,9 @@ Layout Guard asks GitHub for the latest release a moment after it starts. If a n
 
 The release notes sit in the middle. Under them:
 
-- **Update and restart** downloads the new `LayoutGuard.exe`, replaces this copy, and starts it again
-- **Download now** saves the file and waits. The other two actions stay available
-- **Update on next launch** saves the file and replaces the program the next time it starts
+- **Update and restart** downloads the installer, closes this copy, installs the new version, and starts it again
+- **Download now** saves the installer and waits. The other two actions stay available
+- **Update on next launch** saves the installer and runs it the next time Layout Guard starts
 - **Not now** closes the window until the next time you open Layout Guard
 
 A release is installed only when its checksum matches `SHA256SUMS` from the same GitHub release. The new program starts only after this one has exited, because Windows will not replace a running file.
@@ -256,6 +258,6 @@ Pass `--settings` to open the window on startup:
 .\dist\LayoutGuard.exe --settings
 ```
 
-Pushing a tag `v1.2.3` runs the release workflow. It publishes one self-contained `LayoutGuard.exe` and `SHA256SUMS` on that GitHub release. The copy people already have notices the new version on its next start. The same workflow can be started by hand with a tag of that shape.
+Pushing a tag `v1.2.3` runs the release workflow. It publishes `LayoutGuard-Setup.exe`, a portable `LayoutGuard.exe`, and `SHA256SUMS`. An installed copy notices the new version on its next start and runs that installer. The same workflow can be started by hand with a tag of that shape.
 
 [![Back to top](https://img.shields.io/badge/Back%20to%20top-%20?style=flat&color=grey&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjRweCIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjRweCIgZmlsbD0iI0ZGRkZGRiI+PHBhdGggZD0iTTAgMGgyNHYyNEgwVjB6IiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTQgMTJsMS40MSAxLjQxTDExIDcuODNWMjBoMlY3LjgzbDUuNTggNS41OUwyMCAxMmwtOC04LTggOHoiLz48L3N2Zz4=)](#layout-guard)

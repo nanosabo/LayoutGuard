@@ -20,6 +20,8 @@ internal sealed class ReleaseInfo
     public required string Notes { get; init; }
     public required string PageUrl { get; init; }
     public required string DownloadUrl { get; init; }
+    public required string AssetFileName { get; init; }
+    public bool Installer { get; init; }
     public string? ChecksumUrl { get; init; }
 }
 
@@ -28,6 +30,7 @@ internal static class ReleaseFeed
     public const string Owner = "nanosabo";
     public const string Repository = "LayoutGuard";
     public const string AssetName = "LayoutGuard.exe";
+    public const string SetupName = "LayoutGuard-Setup.exe";
     public const string ChecksumName = "SHA256SUMS";
 
     private static readonly HttpClient Http = Create();
@@ -55,7 +58,8 @@ internal static class ReleaseFeed
         CancellationToken token)
     {
         Directory.CreateDirectory(UpdateStore.Folder);
-        string partial = UpdateStore.PackagePath + ".partial";
+        string final = UpdateStore.FilePath(release.AssetFileName);
+        string partial = final + ".partial";
 
         try
         {
@@ -85,9 +89,9 @@ internal static class ReleaseFeed
                 throw new InvalidDataException("download is not an executable");
 
             if (release.ChecksumUrl is not null)
-                await RequireChecksumAsync(partial, release.ChecksumUrl, token);
+                await RequireChecksumAsync(partial, release.ChecksumUrl, release.AssetFileName, token);
 
-            File.Move(partial, UpdateStore.PackagePath, overwrite: true);
+            File.Move(partial, final, overwrite: true);
             progress?.Report(1d);
         }
         catch
@@ -105,7 +109,8 @@ internal static class ReleaseFeed
         if (!AppVersion.TryParse(Text(root, "tag_name"), out Version version))
             return new ReleaseLookup();
 
-        string? download = null;
+        string? setup = null;
+        string? portable = null;
         string? checksum = null;
         if (root.TryGetProperty("assets", out JsonElement assets))
         {
@@ -116,12 +121,18 @@ internal static class ReleaseFeed
                 if (url.Length == 0)
                     continue;
 
-                if (assetName.Equals(AssetName, StringComparison.OrdinalIgnoreCase))
-                    download = url;
+                if (assetName.Equals(SetupName, StringComparison.OrdinalIgnoreCase))
+                    setup = url;
+                else if (assetName.Equals(AssetName, StringComparison.OrdinalIgnoreCase))
+                    portable = url;
                 else if (assetName.Equals(ChecksumName, StringComparison.OrdinalIgnoreCase))
                     checksum = url;
             }
         }
+
+        string? download = setup ?? portable;
+        bool installer = setup is not null;
+        string assetFile = installer ? SetupName : AssetName;
 
         if (download is null)
         {
@@ -147,15 +158,18 @@ internal static class ReleaseFeed
                 Notes = notes,
                 PageUrl = Text(root, "html_url"),
                 DownloadUrl = download,
+                AssetFileName = assetFile,
+                Installer = installer,
                 ChecksumUrl = checksum
             }
         };
     }
 
-    private static async Task RequireChecksumAsync(string file, string checksumUrl, CancellationToken token)
+    private static async Task RequireChecksumAsync(
+        string file, string checksumUrl, string assetFileName, CancellationToken token)
     {
         string listing = await Http.GetStringAsync(checksumUrl, token);
-        string? expected = ChecksumFor(listing, AssetName);
+        string? expected = ChecksumFor(listing, assetFileName);
         if (expected is null)
             throw new InvalidDataException("checksum listing has no executable");
 

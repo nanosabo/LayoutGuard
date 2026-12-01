@@ -6,14 +6,27 @@ internal static class UpdateApply
 {
     private const string Script = """
         param(
-            [Parameter(Mandatory = $true)][string]$Target,
+            [string]$Target = "",
             [Parameter(Mandatory = $true)][string]$Source,
-            [int]$WaitPid = 0
+            [int]$WaitPid = 0,
+            [string]$Mode = "copy",
+            [string]$InstallDir = ""
         )
         $ErrorActionPreference = 'SilentlyContinue'
         $result = Join-Path (Split-Path -Parent $Source) 'apply.result'
         if ($WaitPid -gt 0) {
             Wait-Process -Id $WaitPid -Timeout 30 -ErrorAction SilentlyContinue
+        }
+        if ($Mode -eq 'setup') {
+            $setupArgs = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')
+            if ($InstallDir -ne '') { $setupArgs += "/DIR=$InstallDir" }
+            $proc = Start-Process -FilePath $Source -ArgumentList $setupArgs -Wait -PassThru
+            if ($proc.ExitCode -eq 0) {
+                Set-Content -LiteralPath $result -Value 'ok' -Encoding ascii
+                exit 0
+            }
+            Set-Content -LiteralPath $result -Value 'fail' -Encoding ascii
+            exit 1
         }
         for ($i = 0; $i -lt 40; $i++) {
             try {
@@ -70,14 +83,15 @@ internal static class UpdateApply
         }
 
         string source = Path.GetFullPath(UpdateStore.PackagePath);
-        if (string.Equals(Path.GetFullPath(target), source, StringComparison.OrdinalIgnoreCase))
+        if (!state.Installer &&
+            string.Equals(Path.GetFullPath(target), source, StringComparison.OrdinalIgnoreCase))
             return false;
 
-        StartHelper(target, source, Environment.ProcessId);
+        Launch(target, source, Environment.ProcessId, state.Installer);
         return true;
     }
 
-    public static void StartHelper(string target, string source, int waitPid)
+    public static void Launch(string target, string source, int waitPid, bool installer)
     {
         Directory.CreateDirectory(UpdateStore.Folder);
         File.WriteAllText(UpdateStore.ScriptPath, Script);
@@ -108,6 +122,18 @@ internal static class UpdateApply
         info.ArgumentList.Add(source);
         info.ArgumentList.Add("-WaitPid");
         info.ArgumentList.Add(waitPid.ToString());
+        info.ArgumentList.Add("-Mode");
+        info.ArgumentList.Add(installer ? "setup" : "copy");
+        if (installer)
+        {
+            string? directory = UpdateStore.InstalledDirectory();
+            if (!string.IsNullOrWhiteSpace(directory))
+            {
+                info.ArgumentList.Add("-InstallDir");
+                info.ArgumentList.Add(directory);
+            }
+        }
+
         Process.Start(info);
     }
 }
